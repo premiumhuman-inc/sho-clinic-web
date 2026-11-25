@@ -1,0 +1,366 @@
+.guide-page {
+  --page-heading-line-height: 1.35;
+  color: #203e35;
+}
+.page-heading {
+  padding-block: var(--section-space) calc(var(--section-space) / 2);
+}
+:is(.news-page, .medical-page, .clinic-page) .page-heading {
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 2.5vw, 1.75rem);
+}
+.page-heading h1 { font-weight: 650; letter-spacing: .025em; }
+:where(.director-layout, .medical-heading, .news-page .page-heading, .news-contact) {
+  position: relative;
+  isolation: isolate;
+}
+:where(.director-layout, .medical-heading, .news-page .page-heading, .news-contact)::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: clamp(7.5rem, 19vw, 15rem);
+  height: 100%;
+  background: var(--leaf-illustration) right top / 100% auto no-repeat;
+  mask-image: linear-gradient(black 50%, transparent);
+  opacity: .48;
+  pointer-events: none;
+  content: "";
+}
+.director-layout::after, .news-contact::after {
+  width: clamp(5.5rem, 12vw, 8rem);
+  height: 4.75rem;
+}
+.guide-link { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .25em; }
+.guide-main { padding-bottom: calc(var(--section-space) / 2); }
+.guide-text { max-width: var(--prose-width); }
+@media (min-width: 55rem) {
+  .guide-body .guide-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: var(--column-gap);
+  }
+  .guide-section .guide-text > :first-child { margin-top: 0; }
+}
+.guide-section { padding-block: calc(var(--section-space) / 2); border-top: 1px solid #a9bfb1; }
+.guide-section p, .guide-section address { margin-top: var(--paragraph-gap); font-style: normal; }
+.guide-dates { margin: 0 0 .55rem; }
+.guide-dates div { display: grid; grid-template-columns: 1.7fr 1fr; gap: .65rem; align-items: center; padding: .75rem 1rem; background: var(--paper-shaded); border-bottom: 1px solid var(--line); }
+.guide-dates dd { margin: 0; font-weight: 700; }
+.guide-section ul { padding-left: 1.4rem; margin-top: .8rem; }
+.guide-section li + li { margin-top: .5rem; }
+.guide-call { font-size: var(--button-size); display: inline-flex; min-height: 44px; align-items: center; margin-top: .8rem; padding: .4rem 1rem; border-radius: .65rem; background: #245044; color: white; text-decoration: none; }
+.guide-name { font-size: var(--subheading-size); font-weight: 650; }
+.guide-name small { font-size: .9rem; }
+@media (max-width: 33rem) {
+  .guide-dates div { padding-inline: .6rem; }
+}
+
+/* Clinic notices */
+.news-page main {
+  --page-heading-size: clamp(1.625rem, 3vw, 1.875rem);
+  --section-heading-size: clamp(1.125rem, 2vw, 1.375rem);
+  --body-line-height: 1.8;
+  --body-letter-spacing: .025em;
+  --paragraph-gap: 1rem;
+  --notice-padding: clamp(1.4rem, 3.2vw, 2.5rem);
+}
+.news-page .page-heading { padding-block: clamp(.875rem, 2.4vh, 1.4rem) .75rem; }
+#schedule-notices {
+  --notice-padding: clamp(1.1rem, 2.8vh, 1.65rem);
+  --paragraph-gap: .875rem;
+}
+#reception h2 span:not(.news-notice-date) { display: inline-block; }
+.news-group + .news-group { margin-top: clamp(1rem, 3vw, 2rem); }
+.news-group, .news-notice { scroll-margin-top: .75rem; }
+.news-page .guide-main { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.news-page .guide-section { padding-block: var(--notice-padding); }
+.news-notice { border-top: 1px solid var(--line); }
+.news-notice-heading {
+  position: relative;
+  padding: var(--notice-padding) .65rem;
+  color: var(--forest);
+}
+.news-notice-toggle { display: none; }
+@media (max-width: 47rem) {
+  .news-group + .news-group { margin-top: 0; }
+  .news-notice-heading:has(.news-notice-toggle[aria-expanded]) { padding-inline-end: 3.5rem; }
+  .news-notice-toggle[aria-expanded] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    padding-inline: .65rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .news-notice-toggle::after {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.25rem;
+    line-height: 1;
+    content: "+" / "";
+  }
+  .news-notice-toggle[aria-expanded="true"]::after { content: "−" / ""; }
+  .news-notice-toggle:focus-visible { outline-offset: -2px; }
+  .news-notice-heading:has(.news-notice-toggle:is(:hover, [aria-expanded="true"])) { background: var(--paper-raised); }
+  .news-notice-heading:has(.news-notice-toggle[aria-expanded="false"]) + .news-notice-content { display: none; }
+}
+.news-notice-date {
+  display: block;
+  margin-top: .35rem;
+  color: #52675d;
+  font-size: .8125rem;
+  font-weight: 400;
+}
+.news-notice-content {
+  padding: .3rem .65rem var(--notice-padding);
+}
+.news-notice-content :is(p, ul) { margin-top: var(--paragraph-gap); }
+.news-notice-content li + li { margin-top: .25rem; }
+.news-page .guide-text > :first-child { margin-top: 0; }
+.news-page .guide-dates div { padding-block: .4rem; }
+.news-page .guide-dates dt span { display: inline-block; }
+.news-page .guide-call { margin-top: .45rem; }
+.news-page .guide-text > :first-child > .guide-call { margin-top: 0; }
+@media (min-width: 55rem) {
+  .news-page .guide-section { gap: clamp(1.5rem, 3vw, 3rem); }
+  .news-contact::after {
+    inset: auto auto 0 0;
+    width: clamp(8rem, 15vw, 12rem);
+    height: auto;
+    aspect-ratio: 1;
+    mask-image: none;
+    transform: rotate(180deg);
+  }
+}
+@media (width < 55rem) {
+  .news-page .guide-title { margin-bottom: 1rem; }
+}
+@media (max-width: 47rem) {
+  .news-page .guide-dates div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .4rem;
+    padding-block: .3rem;
+  }
+}
+
+/* Medical departments */
+.medical-page {
+  --medical-ink: #1c3938;
+  --medical-accent: #005d70;
+  --ink: var(--medical-ink);
+  color: var(--medical-ink);
+}
+.medical-main {
+  padding-bottom: var(--section-space);
+}
+.medical-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.1rem, 3.2vw, 4rem);
+  list-style: none;
+  padding: 0;
+}
+.medical-option {
+  display: grid;
+  align-content: start;
+  gap: .65rem;
+  height: 100%;
+  padding: clamp(.9rem, 2vw, 1.35rem);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--paper-raised);
+  color: inherit;
+  text-decoration: none;
+}
+.medical-portrait {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 56% 44% 56% 44% / 31% 35% 65% 59%;
+  background: var(--paper-shaded);
+}
+.medical-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
+.medical-options > li:nth-child(2) .medical-portrait { border-radius: 49% 51% 27% 38% / 40% 42% 25% 22%; }
+.medical-options > li:nth-child(2) .medical-portrait img { object-position: 64% center; }
+.medical-options > li:nth-child(3) .medical-portrait { border-radius: 40% 60% 38% 62% / 31% 39% 61% 69%; }
+.medical-options > li:nth-child(3) .medical-portrait img { object-position: 45% center; }
+.medical-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.medical-option:hover .medical-label h2 { text-decoration: underline; text-underline-offset: .2em; }
+.medical-label h2 { font-size: clamp(1.125rem, 2vw, 1.25rem); line-height: 1.3; }
+.medical-label span { color: var(--medical-accent); }
+.medical-option p { line-height: 1.65; }
+
+.medical-treatment { scroll-margin-top: .75rem; }
+.medical-treatment .department-overview { grid-template-columns: auto minmax(0, 1fr); }
+.medical-treatment:focus-visible { outline-offset: -3px; }
+.medical-page .site-footer { border-top: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.medical-page) { scroll-behavior: smooth; }
+}
+@media (max-width: 47rem) {
+  .medical-options { grid-template-columns: 1fr; gap: .85rem; }
+  .medical-option { grid-template-columns: auto minmax(0, 1fr); gap: .3rem .8rem; }
+  .medical-portrait { grid-row: span 2; align-self: center; width: clamp(4.25rem, 23vw, 8rem); aspect-ratio: 1; }
+}
+
+/* Clinic introduction */
+.clinic-page {
+  --clinic-ink: #253942;
+  --body-letter-spacing: .025em;
+  --director-name-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  --director-accent: #267967;
+  color: var(--clinic-ink);
+}
+.clinic-layout {
+  padding-bottom: var(--section-space);
+}
+.director, .director-career, .clinic-facilities { scroll-margin-top: .9rem; }
+.clinic-content h2 { margin: 0 0 var(--heading-gap); font-weight: 650; letter-spacing: .025em; }
+.director {
+  --clinic-meta-size: .8125rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "profile profile" "specialty career";
+  align-items: start;
+  gap: clamp(1.875rem, 4.5vh, 2.75rem) clamp(1.25rem, 3vw, 3rem);
+  padding-top: clamp(.85rem, 2vh, 1.25rem);
+  line-height: 1.8;
+}
+.director-layout {
+  grid-area: profile;
+  display: grid;
+  grid-template-columns: clamp(9rem, min(19vw, 32svh), 13.875rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "portrait identity" "portrait letter";
+  gap: .75rem clamp(1.25rem, 3vw, 2.75rem);
+}
+@media (min-width: 68rem) {
+  .director-layout::after {
+    width: clamp(13rem, 24vw, 20rem);
+    height: min(100%, 20rem);
+    mask-image: linear-gradient(black 70%, transparent);
+  }
+}
+.director-portrait { grid-area: portrait; align-self: start; width: 100%; height: auto; border-radius: .55rem 1.75rem .55rem .55rem; }
+.director-role span { display: inline-block; }
+.director-identity { grid-area: identity; align-self: center; }
+.director-role { color: var(--forest); font-size: var(--clinic-meta-size); line-height: 1.55; letter-spacing: .07em; }
+.director-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem clamp(.5rem, 1.2vw, 1rem);
+  margin-top: .45rem;
+  color: var(--forest);
+  font-size: var(--director-name-size);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.director-name span { white-space: nowrap; }
+.director-reading { color: var(--director-accent); font-size: var(--clinic-meta-size); font-weight: 650; letter-spacing: .035em; }
+.director-letter { grid-area: letter; max-width: var(--prose-width); }
+@media (min-width: 68rem) {
+  .director-letter { max-width: min(var(--prose-width), calc(100% - clamp(8rem, 16vw, 14rem))); }
+}
+.director-letter h1 {
+  margin-bottom: .5rem;
+  border-inline-start: 3px solid var(--line);
+  padding: .12rem 0 .12rem clamp(.75rem, 1.5vw, 1.2rem);
+  color: var(--forest);
+  font-size: var(--section-heading-size);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .025em;
+}
+.director-letter p + p { margin-top: .65rem; }
+.director-specialty { grid-area: specialty; }
+.director-career { grid-area: career; }
+.director :is(.director-specialty, .director-career) h2 {
+  margin: 0 0 .6rem;
+  padding: .4rem .7rem;
+  border-inline-start: 3px solid var(--green);
+  border-radius: .35rem .85rem .35rem .35rem;
+  background: var(--paper-shaded);
+  color: var(--forest);
+  font-size: var(--subheading-size);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .025em;
+}
+.director-career dl { margin: 0 0 .35rem; }
+.director-career dl div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; padding: .18rem 0; }
+.director-career dl div + div { border-top: 1px solid var(--line); }
+.director-career dt { font-weight: 600; font-variant-numeric: tabular-nums; }
+.director-career dd { margin: 0; }
+.director-more > summary { display: none; }
+.director-compact .director-more > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1em;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .2rem .55rem;
+  color: var(--forest);
+  cursor: pointer;
+}
+.director-compact .director-more > summary::-webkit-details-marker { display: none; }
+.director-compact .director-more > summary::after {
+  content: "+" / "";
+  color: var(--director-accent);
+  font-size: 1.2em;
+  line-height: 1;
+  text-align: center;
+}
+.director-compact .director-more[open] > summary::after { content: "−" / ""; }
+.director-compact .director-more[open] > summary { margin-bottom: .35rem; }
+.clinic-facilities { padding-bottom: 0; margin-top: var(--section-space); border-color: #a8b9bf; }
+.facility-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--column-gap); }
+.facility-gallery img { width: 100%; height: auto; border-radius: .5rem 1.5rem .5rem .5rem; }
+.facility-gallery figcaption { margin-top: .55rem; font-weight: 700; }
+@media (max-width: 47rem) {
+  .director {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "profile" "specialty" "career";
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+  .director-layout {
+    grid-template-columns: clamp(4.75rem, 22vw, 6rem) minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "portrait identity" "letter letter";
+    gap: .4rem .75rem;
+    margin-bottom: .5rem;
+  }
+  .director-layout::after { grid-area: letter; height: 2.85rem; }
+  .director-name { margin-top: .2rem; }
+  .director-letter h1 { margin-bottom: .25rem; }
+  .director-letter p + p { margin-top: .4rem; }
+  .director :is(.director-specialty, .director-career) h2 { padding: .15rem .55rem; margin-bottom: .22rem; }
+  .director-career dl { margin-bottom: 0; }
+  .director-career dl div { gap: .5rem; padding-block: .1rem; }
+}
+@media (max-width: 43rem) {
+  .clinic-facilities h2 { margin-bottom: .75rem; }
+  .facility-gallery { gap: clamp(.65rem, 3vw, 1rem); }
+  .facility-gallery figcaption { margin-top: .35rem; font-size: var(--note-size); line-height: 1.4; }
+}
+@media (max-width: 30rem) and (min-height: 32rem) {
+  .facility-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facility-gallery > figure:first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 50svh);
+  }
+}

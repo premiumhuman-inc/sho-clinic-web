@@ -1,0 +1,27 @@
+# ローカル設定・認証情報
+.env
+.env.*
+/.env.local
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS・エディタ・一時ファイル
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+*.log
+*.tmp
+.tmp/
+tmp/
+
+# 今後の開発時の生成物
+node_modules/
+.astro/
+dist/
+coverage/
