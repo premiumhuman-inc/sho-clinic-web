@@ -26,7 +26,8 @@
   --navigation-line-height: 1.4;
   --header-phone-text-size: var(--button-size);
   --gutter: clamp(1.25rem, 5vw, 4rem);
-  --content-max: 69rem;
+  /* Widen gradually on large desktops while keeping the existing tablet and mobile layout. */
+  --content-max: clamp(69rem, 41.5rem + 34.375vw, 80rem);
   --prose-width: 43em;
   --content-width: min(var(--content-max), calc(100% - 2 * var(--gutter)));
   --content-inset: max(var(--gutter), calc((100% - var(--content-max)) / 2));
