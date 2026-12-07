@@ -654,7 +654,6 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 }
 .home-section h2 { text-wrap: balance; }
 .home-section-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
-.home-section .page-end-link { gap: .65rem; }
 .home-news, .home-about { position: relative; isolation: isolate; }
 .home-news::before, .home-about::before {
   position: absolute;
@@ -675,7 +674,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 .home-news-list li:first-child { border-top: 1px solid var(--line); }
 .home-news-list a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: .25rem 1rem;
   padding-block: 1.15rem;
@@ -683,13 +682,11 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   text-decoration: none;
 }
 .home-news-list time {
-  grid-column: 1 / -1;
   color: var(--green);
   font-size: var(--note-size);
   font-variant-numeric: tabular-nums;
 }
 .home-news-copy { display: grid; gap: .35rem; }
-.home-news-arrow { align-self: center; }
 .home-news-list a:hover strong, .home-department-list a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
 .home-medical .home-section-heading { justify-content: space-between; margin-bottom: var(--heading-gap); }
 .home-department-list { display: grid; gap: 1rem; }
@@ -721,8 +718,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 @media (min-width: 48rem) {
   .home-news-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); }
   .home-news .home-section-heading { align-items: start; flex-direction: column; }
-  .home-news-list a { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .home-news-list time { grid-column: auto; }
+  .home-news-list a { grid-template-columns: auto minmax(0, 1fr); }
   .home-department-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
   .home-about-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
