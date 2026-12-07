@@ -381,7 +381,7 @@
 .facility-gallery img { width: 100%; height: auto; border-radius: .5rem 1.5rem .5rem .5rem; }
 .facility-gallery figcaption { margin-top: .55rem; font-weight: 700; }
 @media (width < 48rem) {
-  .clinic-layout { width: calc(100% - 2.5rem); }
+  .clinic-layout { width: calc(100% - 2 * var(--gutter)); }
   .director {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "profile" "specialty" "career";

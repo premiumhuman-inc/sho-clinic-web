@@ -48,11 +48,12 @@
     --section-heading-size: 1.625rem;
     --subheading-size: 1.1875rem;
     --button-size: .9375rem;
-    --section-space: 2.5rem;
+    --section-space: 3.25rem;
     --column-gap: 1.5rem;
     --heading-gap: 1.25rem;
     --paragraph-gap: 1.25rem;
-    --gutter: clamp(1rem, 5.2vw, 1.25rem);
+    --gutter: clamp(1.25rem, 6.2vw, 1.5rem);
+    --header-gutter: var(--gutter);
   }
 }
 
@@ -588,8 +589,8 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 @media (width < 48rem) {
   .hero {
     --hero-wave: clamp(.75rem, 2.5svh, 1.75rem);
-    row-gap: clamp(.625rem, 1.5svh, 1rem);
-    padding-bottom: calc(var(--hero-wave) + .625rem);
+    row-gap: clamp(1rem, 2.5svh, 1.5rem);
+    padding-bottom: calc(var(--hero-wave) + 1.5rem);
   }
   .hero-copy { display: grid; justify-items: center; padding-block: .25rem; }
   .hero h1 { font-size: clamp(1.5rem, 7.4vw, 2rem); letter-spacing: .035em; line-height: 1.35; }
@@ -600,10 +601,10 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
       radial-gradient(ellipse at center, #0b201c52 23%, transparent 75%);
   }
   .home-front {
-    --home-button-gap: clamp(.625rem, 3.2vw, .875rem);
-    gap: 1.5rem;
+    --home-button-gap: clamp(.75rem, 3.6vw, 1rem);
+    gap: 2.25rem;
   }
-  .home-specialties { margin-bottom: .55rem; line-height: 1.5; }
+  .home-specialties { margin-bottom: .85rem; line-height: 1.5; }
   .home-quick-links, .home-quick-actions { gap: var(--home-button-gap); }
   .home-quick-links a {
     gap: .1rem;
@@ -623,11 +624,13 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
     color: white;
   }
   .home-hours h2 { color: inherit; }
-  .home-hours .hours-table { margin: .25rem 0 .45rem; }
+  .home-hours { padding-top: 1.5rem; border-top: 1px solid #e4f3e640; }
+  .home-hours .hours-table { margin: .6rem 0 .75rem; }
+  .home-hours .hours-table :is(th, td) { padding-block: .45rem; }
   .home-hours .hours-table :is(th, td) { border-bottom-color: #e4f3e66b; }
   .home-hours .hours-table td { color: #d1ebdc; }
   .home-hours p { line-height: 1.5; }
-  .home-hours p + p { margin-top: .25rem; }
+  .home-hours p + p { margin-top: .45rem; }
 }
 @media (max-width: 32rem) {
   .hero-slide-consultation { object-position: 59% 40%; }
@@ -752,7 +755,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   scroll-margin-top: calc(.9rem + var(--detail-bar, 0px));
 }
 .visit-hours {
-  padding: clamp(.85rem, 2.3vw, 1.45rem) .25rem;
+  padding: clamp(.85rem, 2.3vw, 1.45rem) 0;
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
@@ -843,7 +846,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   .site-footer-inner { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; padding-block-end: 1rem; }
   .site-footer-summary { grid-template-columns: minmax(0, 1fr); }
   .site-footer-nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .visit-hours { padding: .75rem; }
+  .visit-hours { padding: 1rem 0; }
   .visit-hours > p { margin-top: .35rem; }
   .visit-hours .hours-table { margin-block: .4rem .25rem; }
   .visit-hours .hours-table :is(th, td) { padding-block: .3rem; }
