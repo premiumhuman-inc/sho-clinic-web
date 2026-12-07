@@ -517,6 +517,14 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   text-align: left;
   text-shadow: 0 2px 12px #0b201ce6;
 }
+.hero-brand-logo {
+  flex: none;
+  width: clamp(2.4rem, 6vw, 3rem);
+  aspect-ratio: 1;
+  border-radius: .7rem;
+  /* Show the 116px square around the emblem in the original 780×136px banner. */
+  background: white url("./images/sho-clinic-header.gif") no-repeat 4.97% 50% / 672.41% auto;
+}
 .hero-copy { padding: clamp(.75rem, 3vh, 2rem) var(--gutter); text-shadow: 0 2px 12px #0b201ce6; }
 .hero h1 {
   font-size: clamp(2.25rem, 1.5rem + 1.4vw, 3rem);
