@@ -293,7 +293,7 @@
 .clinic-layout {
   padding-bottom: var(--section-space);
 }
-.director, .director-career, .clinic-facilities { scroll-margin-top: .9rem; }
+.director, .director-specialty, .director-career, .clinic-facilities { scroll-margin-top: .9rem; }
 .clinic-content h2 { margin: 0 0 var(--heading-gap); font-weight: 650; letter-spacing: .025em; }
 .director {
   --clinic-meta-size: var(--note-size);
@@ -301,16 +301,21 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas: "profile profile" "specialty career";
   align-items: start;
-  gap: clamp(1.875rem, 4.5vh, 2.75rem) clamp(1.25rem, 3vw, 3rem);
+  gap: clamp(.75rem, 2vw, 1.5rem);
   padding-top: clamp(.85rem, 2vh, 1.25rem);
-  line-height: 1.8;
+  line-height: 1.65;
+}
+.director :is(.director-layout, .director-specialty, .director-career) {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--paper-raised);
 }
 .director-layout {
   grid-area: profile;
   display: grid;
   grid-template-columns: clamp(9rem, min(19vw, 32svh), 13.875rem) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  grid-template-areas: "portrait identity" "portrait letter";
+  grid-template-areas: "portrait identity" "portrait greeting" "portrait letter";
   gap: .75rem clamp(1.25rem, 3vw, 2.75rem);
 }
 @media (min-width: 68rem) {
@@ -337,83 +342,82 @@
 }
 .director-name span { white-space: nowrap; }
 .director-reading { color: var(--director-accent); font-size: var(--clinic-meta-size); font-weight: 650; letter-spacing: .035em; }
-.director-letter { grid-area: letter; max-width: var(--prose-width); }
-.director-letter h1 {
-  margin-bottom: .5rem;
-  border-inline-start: 3px solid var(--line);
-  padding: .12rem 0 .12rem clamp(.75rem, 1.5vw, 1.2rem);
+.director-greeting {
+  grid-area: greeting;
+  display: flex;
+  align-items: center;
+  gap: .2rem .5rem;
+}
+.director-greeting h1 {
   color: var(--forest);
   font-size: var(--section-heading-size);
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: .025em;
 }
+.director-letter { grid-area: letter; max-width: var(--prose-width); }
 .director-letter p + p { margin-top: .65rem; }
 .director-specialty { grid-area: specialty; }
 .director-career { grid-area: career; }
 .director :is(.director-specialty, .director-career) h2 {
-  margin: 0 0 .6rem;
-  padding: .4rem .7rem;
-  border: 1px solid var(--line);
-  border-radius: .35rem;
-  background: var(--paper-shaded);
+  margin-bottom: .35rem;
   color: var(--forest);
   font-size: var(--subheading-size);
-  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: .025em;
 }
-.director-career dl { margin: 0 0 .35rem; }
+.director-career dl { margin: 0; }
 .director-career dl div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; padding: .18rem 0; }
 .director-career dl div + div { border-top: 1px solid var(--line); }
 .director-career dt { font-weight: 600; font-variant-numeric: tabular-nums; }
 .director-career dd { margin: 0; }
-.director-more > summary { display: none; }
-.director-compact .director-more > summary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1em;
-  align-items: center;
-  gap: .65rem;
+.director-toggle {
+  flex: none;
+  min-width: 44px;
   min-height: 44px;
-  padding: .2rem .55rem;
-  color: var(--forest);
+  padding: 0;
+  border: 0;
+  border-radius: .5rem;
+  background: var(--paper-shaded);
+  color: var(--director-accent);
+  font-size: 1.25rem;
   cursor: pointer;
 }
-.director-compact .director-more > summary::-webkit-details-marker { display: none; }
-.director-compact .director-more > summary::after {
-  content: "+" / "";
-  color: var(--director-accent);
-  font-size: 1.2em;
-  line-height: 1;
-  text-align: center;
-}
-.director-compact .director-more[open] > summary::after { content: "−" / ""; }
-.director-compact .director-more[open] > summary { margin-bottom: .35rem; }
+.director-toggle::after { content: "+" / ""; }
+.director-toggle[aria-expanded="true"]::after { content: "−" / ""; }
 .clinic-facilities { padding-bottom: 0; margin-top: var(--section-space); border-color: #a8b9bf; }
 .facility-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--column-gap); }
 .facility-gallery img { width: 100%; height: auto; border-radius: .5rem 1.5rem .5rem .5rem; }
 .facility-gallery figcaption { margin-top: .55rem; font-weight: 700; }
-@media (max-width: 47rem) {
+@media (width < 48rem) {
+  .clinic-layout { width: calc(100% - 1.25rem); }
   .director {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "profile" "specialty" "career";
-    gap: 1rem;
-    padding-top: 1rem;
+    gap: .65rem;
+    padding-top: .75rem;
+    line-height: 1.5;
+  }
+  .director :is(.director-layout, .director-specialty, .director-career) {
+    padding: .6rem .5rem;
   }
   .director-layout {
-    grid-template-columns: clamp(4.75rem, 22vw, 6rem) minmax(0, 1fr);
-    grid-template-rows: auto;
-    grid-template-areas: "portrait identity" "letter letter";
-    gap: .4rem .75rem;
-    margin-bottom: .5rem;
+    align-items: start;
+    grid-template-columns: clamp(6rem, 29vw, 8rem) minmax(0, 1fr);
+    grid-template-areas: "portrait identity" "portrait greeting" "letter letter";
+    gap: .25rem .75rem;
   }
-  .director-layout::after { grid-area: letter; height: 2.85rem; }
+  .director-layout::after { display: none; }
+  .director-role { letter-spacing: .035em; }
+  .director-role span { display: block; }
   .director-name { margin-top: .2rem; }
-  .director-letter h1 { margin-bottom: .25rem; }
+  .director-greeting { align-self: end; }
+  .director-greeting h1 { font-size: clamp(1.0625rem, 5.4vw, 1.375rem); }
+  .director-letter { margin-top: .4rem; border-top: 1px solid var(--line); padding-top: .5rem; }
   .director-letter p + p { margin-top: .4rem; }
-  .director :is(.director-specialty, .director-career) h2 { padding: .15rem .55rem; margin-bottom: .22rem; }
-  .director-career dl { margin-bottom: 0; }
-  .director-career dl div { gap: .5rem; padding-block: .1rem; }
+  .director :is(.director-specialty, .director-career) h2 { margin-bottom: .25rem; }
+  .director-career dl div { gap: .35rem; padding-block: .15rem; }
+  .director-career dt { font-size: .9375rem; line-height: 1.6; }
+  .director :is(.director-specialty p, .director-career dd) { letter-spacing: normal; }
 }
 @media (max-width: 43rem) {
   .clinic-facilities h2 { margin-bottom: .75rem; }

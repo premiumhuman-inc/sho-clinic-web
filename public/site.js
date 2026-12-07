@@ -231,29 +231,36 @@ if (document.body.classList.contains('news-page')) {
   });
 }
 
-const directorGreeting = document.querySelector('.director-letter > .director-more');
-if (directorGreeting) {
-  const directorProfile = directorGreeting.closest('.director');
+const directorToggle = document.querySelector('.director-toggle');
+if (directorToggle) {
+  const directorProfile = directorToggle.closest('.director');
+  const directorLetter = document.getElementById(directorToggle.getAttribute('aria-controls'));
+
+  function showDirectorLetter(open) {
+    directorLetter.hidden = !open;
+    directorToggle.setAttribute('aria-expanded', String(open));
+  }
 
   function openDirectorTarget() {
-    if (location.hash === `#${directorProfile.id}`) directorGreeting.open = true;
+    if (location.hash === `#${directorProfile.id}`) showDirectorLetter(true);
   }
 
   function fitDirectorProfile() {
-    const wasCompact = directorProfile.classList.contains('director-compact');
-    const keepOpen = (wasCompact && directorGreeting.open) || directorGreeting.contains(document.activeElement);
-    directorProfile.classList.remove('director-compact');
-    directorGreeting.open = true;
+    const wasCompact = !directorToggle.hidden;
+    const keepOpen = wasCompact && !directorLetter.hidden;
+    directorToggle.hidden = true;
+    showDirectorLetter(true);
 
     // Measure the full profile from the top of the page, even after scrolling.
     const profileBottom = directorProfile.getBoundingClientRect().bottom + scrollY;
     if (profileBottom <= innerHeight) return;
 
-    directorProfile.classList.add('director-compact');
-    directorGreeting.open = keepOpen;
+    directorToggle.hidden = false;
+    showDirectorLetter(keepOpen);
     if (!wasCompact) openDirectorTarget();
   }
 
+  directorToggle.addEventListener('click', () => showDirectorLetter(directorLetter.hidden));
   fitDirectorProfile();
   addEventListener('resize', fitDirectorProfile);
   addEventListener('hashchange', openDirectorTarget);

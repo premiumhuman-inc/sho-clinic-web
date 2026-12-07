@@ -7,8 +7,8 @@
     <title>クリニック紹介｜新宿御苑しょうクリニック</title>
     <link rel="icon" href="./favicon.svg">
     <link rel="stylesheet" href="./styles.css?v=interaction-motion-20261207">
-    <link rel="stylesheet" href="./guide.css?v=director-portrait-20261207">
-    <script src="./site.js?v=interaction-motion-20261207" defer></script>
+    <link rel="stylesheet" href="./guide.css?v=director-layout-20261207">
+    <script src="./site.js?v=director-layout-20261207" defer></script>
   </head>
   <body class="guide-page clinic-page">
     <a class="skip-link" href="#content">本文へ移動</a>
@@ -80,13 +80,14 @@
                 <span class="director-reading">しょう いちゆう</span>
               </p>
             </div>
-            <div class="director-letter">
+            <div class="director-greeting">
               <h1 id="director-title">院長ごあいさつ</h1>
-              <details class="director-more" open>
-                <summary>日々の体調や健康管理について、どうぞ気軽にご相談ください。</summary>
-                <p>こんにちは。新宿御苑しょうクリニック院長の彰 一祐です。体のことや日々の健康管理について気軽に相談できる場所をつくりたいという思いから、2005年11月、新宿御苑前に開院しました。</p>
-                <p>診察では、一人ひとりの生活を大切にしながら、病気や治療について分かりやすくお伝えすることを心がけています。健診で気になったことや、毎日の体調についても、どうぞご相談ください。</p>
-              </details>
+              <button class="director-toggle" type="button" aria-controls="director-letter" aria-expanded="true" aria-label="院長ごあいさつの全文" hidden></button>
+            </div>
+            <div class="director-letter" id="director-letter">
+              <p>日々の体調や健康管理について、どうぞ気軽にご相談ください。</p>
+              <p>こんにちは。新宿御苑しょうクリニック院長の彰 一祐です。体のことや日々の健康管理について気軽に相談できる場所をつくりたいという思いから、2005年11月、新宿御苑前に開院しました。</p>
+              <p>診察では、一人ひとりの生活を大切にしながら、病気や治療について分かりやすくお伝えすることを心がけています。健診で気になったことや、毎日の体調についても、どうぞご相談ください。</p>
             </div>
           </div>
           <section class="director-specialty" id="specialty" aria-labelledby="specialty-title" tabindex="-1">
