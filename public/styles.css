@@ -624,6 +624,10 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 @media (max-width: 32rem) {
   .hero-slide-consultation { object-position: 59% 40%; }
 }
+@media (width < 22rem) {
+  .home-quick-links a { padding-inline: .0625rem; letter-spacing: -.02em; white-space: nowrap; }
+  .home-quick-actions a[href^="tel:"] { font-size: .8125rem; }
+}
 @media (width < 48rem) and (height < 39rem) {
   .hero { --site-header-height: 3.5rem; }
   .hero-copy { padding-block: 0; }
@@ -640,6 +644,7 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
     text-align: end;
     translate: 0 -50%;
   }
+  .home-specialties span { white-space: nowrap; }
   .home-quick-links :is(.icon, .navigation-icon) { width: 1.25rem; height: 1.25rem; }
   .home-hours .hours-table :is(th, td) { padding-block: .15rem; }
 }
