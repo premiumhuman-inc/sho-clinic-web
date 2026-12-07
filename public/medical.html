@@ -6,8 +6,27 @@
     <meta name="theme-color" content="#fbf4e5">
     <title>診療案内｜新宿御苑しょうクリニック</title>
     <link rel="icon" href="./favicon.svg">
+    <script>
+      const mobileDepartmentLayout = matchMedia('(width < 48rem)');
+      const mobileDepartmentPages = {
+        '#internal': './internal.html',
+        '#dermatology': './dermatology.html',
+        '#allergy': './allergy.html',
+      };
+
+      function openMobileDepartmentPage() {
+        const departmentPage = mobileDepartmentPages[location.hash];
+        if (departmentPage && mobileDepartmentLayout.matches) {
+          location.replace(departmentPage);
+        }
+      }
+
+      openMobileDepartmentPage();
+      addEventListener('hashchange', openMobileDepartmentPage);
+      mobileDepartmentLayout.addEventListener('change', openMobileDepartmentPage);
+    </script>
     <link rel="stylesheet" href="./styles.css?v=interaction-motion-20261207">
-    <link rel="stylesheet" href="./guide.css?v=layout-100-20261207">
+    <link rel="stylesheet" href="./guide.css?v=mobile-department-20261207">
     <script src="./site.js?v=interaction-motion-20261207" defer></script>
   </head>
   <body class="guide-page medical-page">
@@ -79,7 +98,7 @@
               <div class="medical-portrait">
                 <img src="./images/hero-pressure.webp" srcset="./images/hero-pressure-small.webp 920w, ./images/hero-pressure.webp 1774w" sizes="(max-width: 47rem) 128px, 352px" width="1774" height="887" alt="">
               </div>
-              <div class="medical-label"><h2 id="medical-internal">内科</h2><span aria-hidden="true">↓</span></div>
+              <div class="medical-label"><h2 id="medical-internal">内科</h2><span class="medical-option-arrow" aria-hidden="true"></span></div>
               <p id="medical-internal-summary">風邪・頭痛・腹痛から、生活習慣病や腎臓病、健診結果のご相談まで。</p>
             </a>
           </li>
@@ -88,7 +107,7 @@
               <div class="medical-portrait">
                 <img src="./images/hero-skin.webp" srcset="./images/hero-skin-small.webp 920w, ./images/hero-skin.webp 1983w" sizes="(max-width: 47rem) 128px, 352px" width="1983" height="793" alt="">
               </div>
-              <div class="medical-label"><h2 id="medical-skin">皮膚科</h2><span aria-hidden="true">↓</span></div>
+              <div class="medical-label"><h2 id="medical-skin">皮膚科</h2><span class="medical-option-arrow" aria-hidden="true"></span></div>
               <p id="medical-skin-summary">湿疹、じんましん、皮膚炎、にきび、水虫などのご相談。</p>
             </a>
           </li>
@@ -97,7 +116,7 @@
               <div class="medical-portrait">
                 <img src="./images/hero-pollen.webp" srcset="./images/hero-pollen-small.webp 920w, ./images/hero-pollen.webp 1774w" sizes="(max-width: 47rem) 128px, 352px" width="1774" height="887" alt="">
               </div>
-              <div class="medical-label"><h2 id="medical-allergy">アレルギー科</h2><span aria-hidden="true">↓</span></div>
+              <div class="medical-label"><h2 id="medical-allergy">アレルギー科</h2><span class="medical-option-arrow" aria-hidden="true"></span></div>
               <p id="medical-allergy-summary">花粉症など、季節によって繰り返す症状のご相談。</p>
             </a>
           </li>

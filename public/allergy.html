@@ -8,8 +8,8 @@
     <title>アレルギー科の診療｜新宿御苑しょうクリニック</title>
     <link rel="icon" href="./favicon.svg">
     <link rel="stylesheet" href="./styles.css?v=interaction-motion-20261207">
-    <link rel="stylesheet" href="./detail.css?v=layout-100-20261207">
-    <script src="./detail.js" defer></script>
+    <link rel="stylesheet" href="./detail.css?v=mobile-department-20261207">
+    <script src="./detail.js?v=mobile-department-20261207" defer></script>
     <script src="./site.js?v=interaction-motion-20261207" defer></script>
   </head>
   <body class="detail-page">
@@ -74,6 +74,7 @@
       <a href="./internal.html">内科</a>
       <a href="./dermatology.html">皮膚科</a>
       <a href="./allergy.html" aria-current="page">アレルギー科</a>
+      <a class="detail-list-link" href="./medical.html" aria-label="診療案内一覧">一覧</a>
     </nav>
     <main id="content" class="detail-content department-compact">
       <section class="detail-cover department-overview" aria-labelledby="title">
@@ -98,10 +99,13 @@
         </section>
         <section class="detail-inner department-card department-topic" id="topic" aria-labelledby="topic-heading" tabindex="-1">
           <h2 id="topic-heading">相談の手がかり</h2>
-          <h3>症状が出る時期</h3>
-          <p>毎年同じ時期に気になるのか、今年に入って初めて気づいたのか。いつから、どんな場面で困っているかをお話しください。</p>
-          <h3>これまでに使った薬</h3>
-          <p>すでに飲み薬や点鼻薬などを使っている方は、薬の名前と使った後の変化をお伝えください。受けたい検査や治療がある場合は、対応について来院前にお問い合わせください。</p>
+          <details class="department-notes" open>
+            <summary>詳しい案内</summary>
+            <h3>症状が出る時期</h3>
+            <p>毎年同じ時期に気になるのか、今年に入って初めて気づいたのか。いつから、どんな場面で困っているかをお話しください。</p>
+            <h3>これまでに使った薬</h3>
+            <p>すでに飲み薬や点鼻薬などを使っている方は、薬の名前と使った後の変化をお伝えください。受けたい検査や治療がある場合は、対応について来院前にお問い合わせください。</p>
+          </details>
           <a href="https://www.sho-clinic.com/naiyo.html">公式サイトの診療内容を見る</a>
         </section>
       </div>

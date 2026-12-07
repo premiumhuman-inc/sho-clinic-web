@@ -8,8 +8,8 @@
     <title>内科の診療｜新宿御苑しょうクリニック</title>
     <link rel="icon" href="./favicon.svg">
     <link rel="stylesheet" href="./styles.css?v=interaction-motion-20261207">
-    <link rel="stylesheet" href="./detail.css?v=layout-100-20261207">
-    <script src="./detail.js" defer></script>
+    <link rel="stylesheet" href="./detail.css?v=mobile-department-20261207">
+    <script src="./detail.js?v=mobile-department-20261207" defer></script>
     <script src="./site.js?v=interaction-motion-20261207" defer></script>
   </head>
   <body class="detail-page">
@@ -74,6 +74,7 @@
       <a href="./internal.html" aria-current="page">内科</a>
       <a href="./dermatology.html">皮膚科</a>
       <a href="./allergy.html">アレルギー科</a>
+      <a class="detail-list-link" href="./medical.html" aria-label="診療案内一覧">一覧</a>
     </nav>
     <main id="content" class="detail-content department-compact">
       <section class="detail-cover department-overview" aria-labelledby="title">
@@ -99,10 +100,13 @@
         </section>
         <section class="detail-inner department-card department-topic" id="topic" aria-labelledby="topic-heading" tabindex="-1">
           <h2 id="topic-heading">生活習慣病と腎臓病</h2>
-          <h3>生活習慣病外来</h3>
-          <p>糖尿病、高血圧、脂質異常症、高尿酸血症・痛風を診療しています。日々の食事については栄養指導の案内もあります。</p>
-          <h3>腎臓病外来</h3>
-          <p>糖尿病性腎症、腎炎、ネフローゼ、慢性腎不全などが対象です。糖尿病の治療中で腎臓の状態が気になる方もご相談いただけます。</p>
+          <details class="department-notes" open>
+            <summary>詳しい案内</summary>
+            <h3>生活習慣病外来</h3>
+            <p>糖尿病、高血圧、脂質異常症、高尿酸血症・痛風を診療しています。日々の食事については栄養指導の案内もあります。</p>
+            <h3>腎臓病外来</h3>
+            <p>糖尿病性腎症、腎炎、ネフローゼ、慢性腎不全などが対象です。糖尿病の治療中で腎臓の状態が気になる方もご相談いただけます。</p>
+          </details>
           <a href="https://www.sho-clinic.com/naiyo.html">公式サイトの診療内容を見る</a>
         </section>
       </div>
