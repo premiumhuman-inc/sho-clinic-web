@@ -578,30 +578,70 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   }
 }
 @media (width < 48rem) {
-  .hero h1 { font-size: clamp(1.5rem, 7.4vw, 2rem); letter-spacing: .035em; }
+  .hero {
+    --hero-wave: clamp(.75rem, 2.5svh, 1.75rem);
+    row-gap: clamp(.625rem, 1.5svh, 1rem);
+    padding-bottom: calc(var(--hero-wave) + .625rem);
+  }
+  .hero-copy { display: grid; justify-items: center; padding-block: .25rem; }
+  .hero h1 { font-size: clamp(1.5rem, 7.4vw, 2rem); letter-spacing: .035em; line-height: 1.35; }
+  .hero-access { margin-top: .15rem; }
+  .hero-photos::after {
+    background:
+      linear-gradient(180deg, #102b23c9, #102b2399 36%, #102b23e8 62%, #102b23ed),
+      radial-gradient(ellipse at center, #0b201c52 23%, transparent 75%);
+  }
+  .home-front {
+    --home-button-gap: clamp(.625rem, 3.2vw, .875rem);
+    gap: clamp(.875rem, 2svh, 1.375rem);
+  }
+  .home-specialties { margin-bottom: .55rem; line-height: 1.5; }
+  .home-quick-links, .home-quick-actions { gap: var(--home-button-gap); }
+  .home-quick-links a {
+    gap: .1rem;
+    min-height: clamp(2.75rem, 7.25svh, 3.75rem);
+    padding: .2rem .125rem;
+    font-size: clamp(.75rem, 3.55vw, .875rem);
+  }
+  .home-quick-links :is(.icon, .navigation-icon) { width: 1.5rem; height: 1.5rem; }
+  .home-quick-links .icon { padding: .15rem; }
+  .home-quick-actions { margin-top: var(--home-button-gap); }
+  .home-quick-actions a { min-height: 44px; }
+  .home-hours {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: white;
+  }
+  .home-hours h2 { color: inherit; }
+  .home-hours .hours-table { margin: .25rem 0 .45rem; }
+  .home-hours .hours-table :is(th, td) { border-bottom-color: #e4f3e66b; }
+  .home-hours .hours-table td { color: #d1ebdc; }
+  .home-hours p { line-height: 1.5; }
+  .home-hours p + p { margin-top: .25rem; }
 }
 @media (max-width: 32rem) {
-  .home-quick-links, .home-quick-actions { gap: .4rem; }
-  .home-quick-links a { min-height: 3.6rem; padding-inline: .2rem; font-size: .875rem; }
-  .home-quick-links :is(.icon, .navigation-icon) { width: 1.75rem; height: 1.75rem; }
-  .home-quick-links .icon { padding: .15rem; }
-  .home-quick-actions { margin-top: .4rem; }
-  .home-quick-actions a { min-height: 44px; }
   .hero-slide-consultation { object-position: 59% 40%; }
 }
-@media (width < 48rem) and (height < 47rem) {
-  .hero { row-gap: .5rem; padding-bottom: calc(var(--hero-wave) + .5rem); }
-  .hero-copy { display: grid; justify-items: center; padding-block: .25rem; }
-  .hero h1 { line-height: 1.35; }
+@media (width < 48rem) and (height < 39rem) {
+  .hero { --site-header-height: 3.5rem; }
+  .hero-copy { padding-block: 0; }
+  .hero h1 { line-height: 1.2; }
   .hero-access { margin-top: 0; }
-  .home-front { gap: .5rem; }
-  .home-specialties { margin-bottom: .35rem; line-height: 1.5; }
-  .home-quick-links a { min-height: 48px; gap: .1rem; padding-block: .2rem; }
+  .home-front { gap: .75rem; }
+  .home-specialties {
+    position: absolute;
+    inset-block-start: calc(var(--site-header-height) / 2);
+    inset-inline-end: var(--header-gutter);
+    max-inline-size: min(36%, 10rem);
+    margin: 0;
+    font-size: .8125rem;
+    text-align: end;
+    translate: 0 -50%;
+  }
   .home-quick-links :is(.icon, .navigation-icon) { width: 1.25rem; height: 1.25rem; }
-  .home-hours { padding: .65rem .8rem; }
-  .home-hours .hours-table { margin-block: .2rem .35rem; }
   .home-hours .hours-table :is(th, td) { padding-block: .15rem; }
-  .home-hours p + p { margin-top: .2rem; }
 }
 .home-section {
   padding-block: clamp(2rem, 3.6vw, 3.5rem);
