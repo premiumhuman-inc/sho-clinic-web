@@ -55,6 +55,62 @@
   .guide-dates div { padding-inline: .6rem; }
 }
 
+/* Visit information */
+.visit-guide-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.visit-guide-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem 1.5rem;
+  padding-block: clamp(1.25rem, 2.5vw, 2.25rem) clamp(.75rem, 1.5vw, 1.25rem);
+}
+.visit-guide-nav { display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
+.visit-guide-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green);
+  font-weight: 600;
+  text-underline-offset: .25em;
+}
+.visit-guide-nav a[aria-current="page"] { color: var(--forest); text-decoration-thickness: .14em; }
+.visit-guide-grid {
+  display: grid;
+  align-items: start;
+  gap: clamp(1rem, 2.8vw, 2.75rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+.visit-guide-grid [id] { scroll-margin-top: .75rem; }
+.visit-guide-section {
+  padding-top: clamp(.75rem, 1.4vw, 1rem);
+  border-top: 1px solid var(--line);
+}
+.visit-guide-section h2 { color: var(--forest); font-size: var(--subheading-size); }
+.visit-guide-section p { margin-top: .5rem; }
+.visit-guide-section .hours-table { margin-top: .75rem; }
+.visit-guide-section .hours-table :is(th, td) { border: 0; border-bottom: 1px solid var(--line); }
+.visit-guide-section .hours-table thead th { background: transparent; }
+.visit-guide-section .hours-table tr > :first-child { text-align: left; }
+.visit-guide-section .guide-dates { margin: .75rem 0 0; }
+.visit-guide-section .guide-dates div { padding-inline: 0; background: transparent; }
+.visit-guide-section .guide-dates dt span { display: inline-block; }
+.visit-guide-section address { margin-top: .5rem; font-style: normal; }
+.visit-guide-section.visit-access::before { inset: .25rem .5rem auto auto; }
+.visit-guide-section.visit-access iframe { margin-top: .75rem; }
+.visit-guide-page .site-footer { margin-block-start: auto; padding-block-start: 0; border-top: 0; }
+@media (min-width: 48rem) {
+  .visit-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (width < 48rem) {
+  .visit-guide-section .guide-dates div { grid-template-columns: minmax(0, 1fr) auto; gap: .45rem; }
+}
+
 /* Clinic notices */
 .news-page main {
   --section-heading-size: clamp(1.25rem, 1rem + .65vw, 1.5rem);
@@ -107,6 +163,11 @@
   .news-notice-toggle:focus-visible { outline-offset: -2px; }
   .news-notice-heading:has(.news-notice-toggle:is(:hover, [aria-expanded="true"])) { background: var(--paper-raised); }
   .news-notice-heading:has(.news-notice-toggle[aria-expanded="false"]) + .news-notice-content { display: none; }
+}
+@media (max-width: 47rem) and (prefers-reduced-motion: no-preference) {
+  .news-notice-heading:has(.news-notice-toggle[aria-expanded="true"]) + .news-notice-content {
+    animation: panel-enter 220ms ease-out;
+  }
 }
 .news-notice-date {
   display: block;
@@ -249,7 +310,7 @@
     mask-image: linear-gradient(black 70%, transparent);
   }
 }
-.director-portrait { grid-area: portrait; align-self: start; width: 100%; height: auto; border-radius: .55rem 1.75rem .55rem .55rem; }
+.director-portrait { grid-area: portrait; align-self: start; width: 100%; height: auto; border-radius: clamp(.625rem, 1.2vw, 1rem); }
 .director-role span { display: inline-block; }
 .director-identity { grid-area: identity; align-self: center; }
 .director-role { color: var(--forest); font-size: var(--clinic-meta-size); line-height: 1.55; letter-spacing: .07em; }
@@ -283,8 +344,8 @@
 .director :is(.director-specialty, .director-career) h2 {
   margin: 0 0 .6rem;
   padding: .4rem .7rem;
-  border-inline-start: 3px solid var(--green);
-  border-radius: .35rem .85rem .35rem .35rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
   background: var(--paper-shaded);
   color: var(--forest);
   font-size: var(--subheading-size);

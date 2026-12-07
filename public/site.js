@@ -97,6 +97,33 @@ document.querySelector('.site-header')?.addEventListener('click', async (event) 
   location.assign(destination.href);
 });
 
+for (const control of document.querySelectorAll(
+  '.header-visit, .header-phone, .mobile-menu > summary, .home-quick-links a, .home-quick-actions a, .home-department-list a, .guide-call, .page-end-link'
+)) {
+  control.classList.add('pressable');
+}
+
+document.addEventListener('pointerdown', (event) => {
+  if (!navigationMotion.matches || !event.isPrimary || event.button !== 0) return;
+  const control = event.target.closest('.pressable');
+  if (!control?.animate) return;
+
+  const { left, top, width, height } = control.getBoundingClientRect();
+  const x = (event.clientX - left) / width * 100;
+  const y = (event.clientY - top) / height * 100;
+  const ripple = document.createElement('span');
+  ripple.className = 'button-ripple';
+  ripple.setAttribute('aria-hidden', 'true');
+  control.append(ripple);
+
+  const animation = ripple.animate([
+    { clipPath: `circle(0% at ${x}% ${y}%)`, opacity: .22 },
+    { clipPath: `circle(150% at ${x}% ${y}%)`, opacity: 0 },
+  ], { duration: 420, easing: 'cubic-bezier(.2, .6, .35, 1)' });
+  const removeRipple = () => ripple.remove();
+  animation.finished.then(removeRipple, removeRipple);
+});
+
 if (root.classList.contains('home-reloading')) {
   const listeners = new AbortController();
   const { signal } = listeners;
