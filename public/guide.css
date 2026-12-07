@@ -296,11 +296,13 @@
   line-height: 1.65;
 }
 .director :is(.director-layout, .director-specialty, .director-career) {
-  padding: clamp(1rem, 2vw, 1.5rem);
-  border: 1px solid var(--line);
-  border-radius: .8rem;
-  background: var(--paper-raised);
+  padding: clamp(1rem, 2vw, 1.5rem) .25rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
+.director :is(.director-specialty, .director-career) { border-bottom: 0; }
 .director-layout {
   grid-area: profile;
   display: grid;
@@ -379,7 +381,7 @@
 .facility-gallery img { width: 100%; height: auto; border-radius: .5rem 1.5rem .5rem .5rem; }
 .facility-gallery figcaption { margin-top: .55rem; font-weight: 700; }
 @media (width < 48rem) {
-  .clinic-layout { width: calc(100% - 1.25rem); }
+  .clinic-layout { width: calc(100% - 2.5rem); }
   .director {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "profile" "specialty" "career";
@@ -388,11 +390,12 @@
     line-height: 1.5;
   }
   .director :is(.director-layout, .director-specialty, .director-career) {
-    padding: .6rem .5rem;
+    padding: .9rem .25rem;
   }
+  .director .director-specialty { border-bottom: 1px solid var(--line); }
   .director-layout {
     align-items: start;
-    grid-template-columns: clamp(6rem, 29vw, 8rem) minmax(0, 1fr);
+    grid-template-columns: clamp(4.75rem, 22vw, 6rem) minmax(0, 1fr);
     grid-template-areas: "portrait identity" "portrait greeting" "letter letter";
     gap: .25rem .75rem;
   }
@@ -401,7 +404,10 @@
   .director-role span { display: block; }
   .director-name { margin-top: .2rem; }
   .director-greeting { align-self: end; }
-  .director-greeting h1 { font-size: clamp(1.0625rem, 5.4vw, 1.375rem); }
+  .director-greeting h1 { font-size: 1.0625rem; }
+  .director-name { font-size: 1.125rem; }
+  .director-role { font-size: .8125rem; }
+  .director-toggle { min-width: 36px; min-height: 36px; font-size: 1.05rem; }
   .director-letter { margin-top: .4rem; border-top: 1px solid var(--line); padding-top: .5rem; }
   .director-letter p + p { margin-top: .4rem; }
   .director :is(.director-specialty, .director-career) h2 { margin-bottom: .25rem; }

@@ -752,10 +752,11 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
   scroll-margin-top: calc(.9rem + var(--detail-bar, 0px));
 }
 .visit-hours {
-  padding: clamp(.85rem, 2.3vw, 1.45rem);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--paper-raised);
+  padding: clamp(.85rem, 2.3vw, 1.45rem) .25rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
   color: #1c3938;
 }
 .visit-hours > p { margin-top: .45rem; font-size: var(--note-size); }
