@@ -428,3 +428,27 @@
     width: min(100%, 50svh);
   }
 }
+
+/* Medical page: divider lines instead of framed cards */
+.medical-treatment .department-information { gap: 0 clamp(1.5rem, 3vw, 2.5rem); }
+.medical-treatment .department-card {
+  padding: 1.1rem .25rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.medical-treatment .department-examples { gap: .3rem 1.25rem; padding-left: 1.1rem; list-style: disc; }
+.medical-treatment .department-examples li { padding: 0; border-radius: 0; background: transparent; font-weight: 500; }
+.medical-treatment .department-examples li::marker { color: var(--line); }
+@media (width < 48rem) {
+  .medical-treatment .department-compact { padding-block: 1.25rem; line-height: 1.55; }
+  .medical-treatment .department-overview { --department-emblem-size: 3rem; gap: .75rem; align-items: center; }
+  .medical-treatment .department-intro h2 { font-size: 1.375rem; line-height: 1.3; }
+  .medical-treatment .department-intro p { margin-top: .15rem; font-size: .875rem; line-height: 1.5; }
+  .medical-treatment .department-information { margin-top: .75rem; }
+  .medical-treatment .department-card { padding: .7rem .25rem; font-size: .9375rem; }
+  .medical-treatment .department-card > h3:first-child { margin-bottom: .25rem; font-size: 1.0625rem; }
+  .medical-treatment .department-examples { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; margin-top: .4rem; font-size: .875rem; }
+  .medical-treatment .department-topic h4:not(:first-child) { margin: .45rem 0 0; font-size: .9375rem; }
+}
