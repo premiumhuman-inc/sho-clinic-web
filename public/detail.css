@@ -1,4 +1,4 @@
-.detail-page { --detail-bar: 3.5rem; color: #203e35; }
+.detail-page { --detail-bar: 0px; color: #203e35; }
 .detail-page a { text-underline-offset: .25em; }
 .detail-bar { position: sticky; top: var(--site-header-height); z-index: 2; display: flex; align-items: center; gap: clamp(.35rem, 1.5vw, 1.5rem); padding-inline: var(--content-inset); min-height: var(--detail-bar); background: var(--paper); border-bottom: 1px solid var(--line); }
 .detail-bar a { display: grid; min-height: 44px; align-items: center; padding-inline: .55rem; font-size: var(--button-size); text-decoration: none; }
@@ -11,7 +11,7 @@
 .detail-cover a { font-size: var(--button-size); }
 .department-notes summary { display: none; }
 @media (width < 48rem) {
-  .detail-page { --detail-bar: 2.75rem; }
+  .detail-page { --detail-bar: 0px; }
   .detail-bar a { padding-inline: .35rem; }
   .detail-bar .detail-list-link { display: grid; margin-inline-start: auto; color: var(--green); }
   .detail-content {
@@ -37,11 +37,15 @@
   }
   .detail-content .department-card > h2:first-child { margin-bottom: .25rem; }
   .detail-content .department-examples {
-    gap: .15rem .55rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem 1.6rem;
     margin-top: .4rem;
-    list-style: disc inside;
+    padding-left: 1.1rem;
+    list-style: disc;
   }
-  .detail-content .department-examples li { padding: 0; border-radius: 0; background: transparent; font-size: var(--note-size); }
+  .detail-content .department-examples li { padding: 0; border-radius: 0; background: transparent; font-size: var(--note-size); font-weight: 500; }
+  .detail-content .department-examples li::marker { color: var(--line); }
   .detail-content .department-topic h3:not(:first-child) { margin: .4rem 0 .1rem; }
   .detail-content .department-topic a { margin-top: .4rem; font-size: var(--note-size); }
   .department-notes.is-collapsible summary {
