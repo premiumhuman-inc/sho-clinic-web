@@ -7,13 +7,13 @@
     <meta name="theme-color" content="#fbf4e5">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=sho-logo-20261207">
     <script>
-      if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload' &&
+      if (!location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward' &&
           matchMedia('(prefers-reduced-motion: no-preference)').matches) {
         document.documentElement.classList.add('home-reloading');
       }
     </script>
-    <link rel="stylesheet" href="./styles.css?v=spacing-20261207">
-    <script src="./site.js?v=interaction-motion-20261207" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=motion2-20261207">
+    <script src="./site.js?v=motion2-20261207" defer></script>
     <title>新宿御苑しょうクリニック｜内科・皮膚科・アレルギー科</title>
   </head>
   <body class="home">

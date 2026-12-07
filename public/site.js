@@ -98,7 +98,7 @@ document.querySelector('.site-header')?.addEventListener('click', async (event) 
 });
 
 for (const control of document.querySelectorAll(
-  '.header-visit, .header-phone, .mobile-menu > summary, .home-quick-links a, .home-quick-actions a, .home-department-list a, .guide-call, .page-end-link'
+  '.header-visit, .header-phone, .mobile-menu > summary, .home-quick-links a, .home-quick-actions a, .home-department-list a, .guide-call, .page-end-link, .medical-option'
 )) {
   control.classList.add('pressable');
 }
@@ -133,8 +133,12 @@ if (root.classList.contains('home-reloading')) {
   };
 
   const homeFront = document.querySelector('.home-front');
-  homeFront.addEventListener('animationend', finishReload, { signal });
-  homeFront.addEventListener('animationcancel', finishReload, { signal });
+  const lastStep = (event) => {
+    if (event.target === homeFront || event.target.matches('.home-hours')) finishReload();
+  };
+  homeFront.addEventListener('animationend', lastStep, { signal });
+  homeFront.addEventListener('animationcancel', lastStep, { signal });
+  setTimeout(finishReload, 2500);
   document.addEventListener('focusin', finishReload, { signal });
   document.addEventListener('pointerdown', finishReload, { signal });
 }
@@ -326,4 +330,34 @@ if (slideshow) {
   document.addEventListener('visibilitychange', syncPlayback);
   reducedMotion.addEventListener('change', syncPlayback);
   syncPlayback();
+}
+
+/* Scroll reveal: sections and cards fade up as they come into view */
+if ('IntersectionObserver' in window && navigationMotion.matches) {
+  const revealSelectors = [
+    '.home-section-heading', '.home-news-list > li', '.home-department-list > li',
+    'main > section:not(.hero) > .home-width > :not(.home-section-heading):not(ul)',
+    '.page-heading', '.medical-options > li', '.department-overview', '.medical-treatment .department-card',
+    '.director-layout', '.director-specialty', '.director-career', '.facility-gallery figure',
+    '.guide-section', '.visit-guide-section', '.news-notice',
+    '.visit-hours', '.site-footer-access', '.site-footer-summary',
+  ].join(', ');
+  const targets = [...document.querySelectorAll(revealSelectors)].filter((element) =>
+    !element.closest('.hero, .site-header, .detail-inner') &&
+    !element.parentElement.closest('.reveal-target'));
+  targets.forEach((element) => element.classList.add('reveal-target'));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    const entering = entries.filter((entry) => entry.isIntersecting);
+    entering.forEach((entry, index) => {
+      entry.target.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 70}ms`);
+      entry.target.classList.add('is-revealed');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  targets.forEach((element) => {
+    element.classList.add('reveal');
+    revealObserver.observe(element);
+  });
 }
